@@ -38,7 +38,8 @@ function assertCategoryFields(category, data) {
   if (errors.length) throw AppError.badRequest("Campos incompatíveis com a categoria.", errors);
 }
 
-export async function createProperty(data, { userId } = {}) {
+// `extra` permite ao seed marcar dados de demonstração (isDemo/seedKey).
+export async function createProperty(data, { userId, extra = {} } = {}) {
   const category = await loadCategoryForWrite(data.category, { requireActive: true });
   assertCategoryFields(category, data);
 
@@ -49,6 +50,7 @@ export async function createProperty(data, { userId } = {}) {
     slug: buildPropertySlug({ ...data, categorySlug: category.slug, code }),
     createdBy: userId,
     updatedBy: userId,
+    ...extra,
   });
   return getAdminProperty(property._id);
 }

@@ -2,6 +2,7 @@ import { Category } from "../model/Category.js";
 import { Property } from "../model/Property.js";
 import { AppError } from "../helpers/AppError.js";
 import { slugify } from "../helpers/slugify.js";
+import { DEFAULT_CATEGORIES } from "../constants/defaultCategories.js";
 
 const PUBLIC_FIELDS = "name slug fieldProfile order";
 
@@ -45,4 +46,14 @@ export async function updateCategory(id, data) {
   Object.assign(category, data);
   await category.save();
   return category.toObject();
+}
+
+// Cria as categorias padrão que ainda não existem. Idempotente: categorias já
+// existentes (inclusive renomeadas/desativadas no painel) não são alteradas.
+export async function ensureDefaultCategories() {
+  const ops = DEFAULT_CATEGORIES.map((category) => ({
+    updateOne: { filter: { slug: category.slug }, update: { $setOnInsert: category }, upsert: true },
+  }));
+  const result = await Category.bulkWrite(ops, { ordered: false });
+  return result.upsertedCount;
 }
