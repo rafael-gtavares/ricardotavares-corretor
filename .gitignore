@@ -1,0 +1,26 @@
+# Dependências
+node_modules/
+
+# Build
+frontend/dist/
+
+# Variáveis de ambiente (nunca commitar)
+.env
+.env.*
+!.env.example
+
+# Uploads locais (fotos dos imóveis)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs e sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editores / ferramentas
+.vscode/
+.idea/
+.claude/settings.local.json
+coverage/

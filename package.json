@@ -1,0 +1,26 @@
+{
+  "name": "rt-imoveis",
+  "private": true,
+  "description": "Plataforma imobiliária RT Imóveis — site público e painel administrativo.",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n back,front -c blue,green \"npm:dev:back\" \"npm:dev:front\"",
+    "dev:back": "npm run dev -w backend",
+    "dev:front": "npm run dev -w frontend",
+    "start": "npm run start -w backend",
+    "build": "npm run build -w frontend",
+    "test": "npm run test -w backend && npm run test -w frontend",
+    "seed": "npm run seed -w backend",
+    "seed:admin": "npm run seed:admin -w backend",
+    "seed:clean-demo": "npm run seed:clean-demo -w backend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
