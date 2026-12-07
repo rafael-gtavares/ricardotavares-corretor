@@ -15,4 +15,6 @@ export const site = Object.freeze({
   creci: clean(env.VITE_CRECI),
   instagram: clean(env.VITE_INSTAGRAM_URL),
   serviceArea: clean(env.VITE_SERVICE_AREA),
+  // "true" = projeto em desenvolvimento: o rodapé avisa que os dados são fictícios.
+  demoMode: clean(env.VITE_DEMO_MODE).toLowerCase() === "true",
 });

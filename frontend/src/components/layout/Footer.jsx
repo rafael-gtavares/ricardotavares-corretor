@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Instagram, Mail, MapPin, Phone } from "lucide-react";
+import { Info, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 import { PUBLIC_NAV } from "./navigation";
 import { site } from "../../config/site";
@@ -72,6 +72,18 @@ export function Footer() {
           </ul>
         </div>
       </div>
+
+      {site.demoMode && (
+        <div className="border-t border-white/10 bg-warning/25" role="note">
+          <p className="container flex items-start gap-2.5 py-4 text-sm text-white">
+            <Info size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+            <span>
+              <strong className="font-semibold">Site em desenvolvimento.</strong> Os imóveis, fotos, preços e
+              depoimentos exibidos são fictícios, apenas para demonstração.
+            </span>
+          </p>
+        </div>
+      )}
 
       <div className="border-t border-white/10">
         <div className="container flex flex-col gap-2 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">

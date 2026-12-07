@@ -98,7 +98,7 @@ O resto da aplicação usa apenas `storageService.saveFile/removeFile` — nunca
 
 | Pasta | Conteúdo |
 |---|---|
-| `config/` | `site.js` (dados comerciais `VITE_*`), `firebase.js` (`auth` é `null` sem config) |
+| `config/` | `site.js` (dados comerciais `VITE_*`; `demoMode` = `VITE_DEMO_MODE=true` mostra no rodapé o aviso de site em desenvolvimento com dados fictícios), `firebase.js` (`auth` é `null` sem config) |
 | `api/` | `httpClient.js` (axios; token via `registerAuthSession`; erros viram `Error` com `status`/`details`), um módulo por recurso |
 | `context/` | `AuthContext`/`AuthProvider` (Firebase, claim `role`), `FeedbackContext`/`FeedbackProvider` (`useToast`, `useConfirm`) |
 | `hooks/` | `useAsync` (abort/race-safe), `usePageMeta` (SEO), `useSearchFilters` (filtros ↔ URL), `useCatalog`, `useUrlListQuery` (listas admin), `usePropertyForm`, `usePropertyImages`, `usePropertyActions`, `useLeadForm`, … |
@@ -122,6 +122,11 @@ O resto da aplicação usa apenas `storageService.saveFile/removeFile` — nunca
 
 - Backend: Vitest + supertest + mongodb-memory-server; Firebase mockado por token (`admin-token`, `corretor-token`, `user-token`); `UPLOADS_DIR` aponta para pasta temporária. Toda regra nova de negócio ou endpoint deve ganhar teste em `backend/tests/`.
 - Frontend: Vitest para `helpers/` (`src/**/*.test.js`).
+
+## Deploy de demonstração (Render)
+
+- Front: Static Site (root `frontend/`, build `npm install && npm run build`, publish `dist`, rewrite `/*` → `/index.html`, `VITE_DEMO_MODE=true`). Back: Web Service (root `backend/`, build `npm install`, start `npm start`, `SERVE_FRONTEND=false`, `STORAGE_DRIVER=cloudinary`). O backend não tem script `build`.
+- Enquanto o projeto estiver em desenvolvimento, o banco do Atlas usado no deploy é de **demonstração** e tem nome com `dev`/`seed` (ex.: `rt-imoveis-dev`), para que o seed possa populá-lo **rodando da máquina local** (`NODE_ENV=development`, `MONGODB_URI` do Atlas, `STORAGE_DRIVER=cloudinary`). O seed continua bloqueado com `NODE_ENV=production`. Ao entrar no ar com dados reais: banco novo sem esses termos no nome e `VITE_DEMO_MODE` desligado.
 
 ## Pendências conhecidas (informações do cliente)
 
