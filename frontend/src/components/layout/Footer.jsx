@@ -85,12 +85,31 @@ export function Footer() {
         </div>
       )}
 
+
       <div className="border-t border-white/10">
-        <div className="container flex flex-col gap-2 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container flex flex-col gap-3 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} {site.name}. Todos os direitos reservados.</p>
-          <Link to="/privacidade" className="hover:text-white">Política de privacidade</Link>
+
+          <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-6">
+            <Link to="/privacidade" className="hover:text-white">
+              Política de privacidade
+            </Link>
+          </div>
+
+          <p className="text-center sm:absolute sm:left-1/2 sm:-translate-x-1/2">
+            Desenvolvido por {" "}
+            <a
+              href="https://www.linkedin.com/in/SEU-PERFIL/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-white/80 underline-offset-2 hover:text-white hover:underline"
+            >
+              Rafael Tavares
+            </a>
+          </p>
         </div>
       </div>
+
     </footer>
   );
 }

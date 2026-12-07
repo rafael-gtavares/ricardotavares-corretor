@@ -17,4 +17,9 @@ export const site = Object.freeze({
   serviceArea: clean(env.VITE_SERVICE_AREA),
   // "true" = projeto em desenvolvimento: o rodapé avisa que os dados são fictícios.
   demoMode: clean(env.VITE_DEMO_MODE).toLowerCase() === "true",
+  // Crédito do desenvolvedor no rodapé. Sem URL, o link fica inativo ("#").
+  developer: {
+    name: "Rafael Tavares",
+    url: clean(env.VITE_DEVELOPER_URL),
+  },
 });

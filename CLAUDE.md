@@ -98,7 +98,7 @@ O resto da aplicação usa apenas `storageService.saveFile/removeFile` — nunca
 
 | Pasta | Conteúdo |
 |---|---|
-| `config/` | `site.js` (dados comerciais `VITE_*`; `demoMode` = `VITE_DEMO_MODE=true` mostra no rodapé o aviso de site em desenvolvimento com dados fictícios), `firebase.js` (`auth` é `null` sem config) |
+| `config/` | `site.js` (dados comerciais `VITE_*`; `demoMode` = `VITE_DEMO_MODE=true` mostra no rodapé o aviso de site em desenvolvimento com dados fictícios; `developer` = crédito "Desenvolvido por Rafael Tavares", link em `VITE_DEVELOPER_URL`, vazio = `#`), `firebase.js` (`auth` é `null` sem config) |
 | `api/` | `httpClient.js` (axios; token via `registerAuthSession`; erros viram `Error` com `status`/`details`), um módulo por recurso |
 | `context/` | `AuthContext`/`AuthProvider` (Firebase, claim `role`), `FeedbackContext`/`FeedbackProvider` (`useToast`, `useConfirm`) |
 | `hooks/` | `useAsync` (abort/race-safe), `usePageMeta` (SEO), `useSearchFilters` (filtros ↔ URL), `useCatalog`, `useUrlListQuery` (listas admin), `usePropertyForm`, `usePropertyImages`, `usePropertyActions`, `useLeadForm`, … |
