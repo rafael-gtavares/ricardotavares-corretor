@@ -1,14 +1,17 @@
 import { env } from "../../config/env.js";
 import { UPLOADS_DIR, UPLOADS_PUBLIC_PATH } from "../../config/storage.js";
 import { createLocalStorageProvider } from "./localStorageProvider.js";
+import { createCloudinaryProvider } from "./cloudinaryProvider.js";
 
-// Fábrica de providers de armazenamento.
+// Fábrica de providers de armazenamento. Todos seguem a mesma interface
+// ({ name, save(buffer, { key, contentType }), remove(key) }); nenhum
+// controller, rota ou regra de negócio conhece o provider.
 //
-// Para migrar para o Cloudinary: crie `cloudinaryProvider.js` com a mesma
-// interface ({ name, save(buffer, { key, contentType }), remove(key) }) e
-// registre-o aqui. Nenhum controller, rota ou regra de negócio muda.
+// O `local` continua registrado mesmo com STORAGE_DRIVER=cloudinary:
+// imagens antigas guardam provider "local" e precisam continuar removíveis.
 const factories = {
   local: () => createLocalStorageProvider({ rootDir: UPLOADS_DIR, publicPath: UPLOADS_PUBLIC_PATH }),
+  cloudinary: () => createCloudinaryProvider(env.cloudinary),
 };
 
 const instances = new Map();
@@ -19,7 +22,7 @@ export function getStorageProvider(name = env.storageDriver) {
     if (!factory) {
       throw new Error(
         `Provider de armazenamento "${name}" não está implementado. ` +
-          'Use STORAGE_DRIVER=local ou implemente o provider (ver README, seção "Cloudinary").'
+          `Use um destes: ${Object.keys(factories).join(", ")}.`
       );
     }
     instances.set(name, factory());

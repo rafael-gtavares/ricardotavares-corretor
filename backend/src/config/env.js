@@ -16,6 +16,14 @@ export const env = {
   // Pasta física dos uploads locais (padrão: backend/uploads). Útil em testes.
   uploadsDir: process.env.UPLOADS_DIR || "",
   adminEmail: process.env.ADMIN_EMAIL || "",
+  // Usado somente com STORAGE_DRIVER=cloudinary.
+  cloudinary: {
+    cloudName: process.env.CLOUDINARY_CLOUD_NAME || "",
+    apiKey: process.env.CLOUDINARY_API_KEY || "",
+    apiSecret: process.env.CLOUDINARY_API_SECRET || "",
+    // Pasta raiz das fotos na conta (permite separar dev e produção).
+    folder: process.env.CLOUDINARY_FOLDER || "rt-imoveis",
+  },
   firebase: {
     projectId: process.env.FIREBASE_PROJECT_ID || "",
     clientEmail: process.env.FIREBASE_CLIENT_EMAIL || "",
@@ -36,8 +44,15 @@ const REQUIRED_IN_PRODUCTION = [
   ["PUBLIC_API_URL", process.env.PUBLIC_API_URL],
 ];
 
+const REQUIRED_FOR_CLOUDINARY = [
+  ["CLOUDINARY_CLOUD_NAME", env.cloudinary.cloudName],
+  ["CLOUDINARY_API_KEY", env.cloudinary.apiKey],
+  ["CLOUDINARY_API_SECRET", env.cloudinary.apiSecret],
+];
+
 export function assertEnv() {
-  const checks = isProduction ? [...REQUIRED, ...REQUIRED_IN_PRODUCTION] : REQUIRED;
+  const checks = isProduction ? [...REQUIRED, ...REQUIRED_IN_PRODUCTION] : [...REQUIRED];
+  if (env.storageDriver === "cloudinary") checks.push(...REQUIRED_FOR_CLOUDINARY);
   const missing = checks.filter(([, value]) => !value).map(([name]) => name);
   if (missing.length) {
     throw new Error(`Variáveis de ambiente obrigatórias ausentes: ${missing.join(", ")}`);

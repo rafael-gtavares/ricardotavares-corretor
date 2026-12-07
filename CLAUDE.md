@@ -36,7 +36,7 @@ npm run seed:clean-demo -- --yes   # remove SOMENTE dados isDemo e suas fotos
 3. **Credenciais do Firebase Admin só no `backend/.env`.** Tudo que é `VITE_*` é público (vai para o bundle).
 4. **Não inventar dados comerciais** (CRECI, redes sociais, textos institucionais). Valores comerciais vêm do `frontend/.env` (`VITE_*`); campo vazio = não exibido.
 5. **Seed nunca roda em produção** e só altera bancos cujo nome contenha `dev|test|local|seed` (ou com `--force`). É idempotente e não destrutivo. Tudo que ele cria tem `isDemo: true`.
-6. **Nada de integrações fictícias.** `STORAGE_DRIVER=cloudinary` falha no boot até o provider ser implementado de verdade.
+6. **Nada de integrações fictícias.** Um `STORAGE_DRIVER` sem provider registrado falha no boot; `cloudinary` sem as três credenciais também.
 7. **Não executar operações destrutivas** (drop, delete em massa, limpar uploads) sem autorização explícita. Preservar dados reais.
 8. **Não relatar testes que não foram executados.**
 9. O Firebase SDK **não pode entrar no bundle público**: ele só é importado dentro do módulo lazy `routes/AdminRoutes.jsx` (via `AuthProvider`). O `httpClient` recebe o token por `registerAuthSession`.
@@ -78,12 +78,17 @@ npm run seed:clean-demo -- --yes   # remove SOMENTE dados isDemo e suas fotos
 - **Imagens**: multer (memória; jpg/png/webp; 8 MB; até 20 por envio; máx. 30 por imóvel) → sharp (WebP 1600px + miniatura 640px) → `storageService`. Cada imagem guarda `provider`, `storageKey`, `thumbStorageKey`, `order`, `isCover`. Excluir imóvel remove os arquivos (falha física só vai para o log).
 - **Dashboard**: tudo por agregação no MongoDB (`$facet`), timeline de 12 meses com meses vazios preenchidos, fuso `America/Sao_Paulo`.
 
-### Armazenamento (Cloudinary no futuro)
+### Armazenamento (`local` | `cloudinary`)
 
 `services/storage/index.js` escolhe o provider por `STORAGE_DRIVER`. Contrato do provider:
 `{ name, save(buffer, { key, contentType }) → { url, storageKey, provider }, remove(storageKey) }`.
 O resto da aplicação usa apenas `storageService.saveFile/removeFile` — nunca importe um provider diretamente.
-Para migrar: criar `cloudinaryProvider.js` com o mesmo contrato, registrá-lo em `factories`, adicionar as variáveis ao `config/env.js` e `.env.example`, e documentar aqui. **Mantenha o provider `local` registrado** enquanto houver imagens antigas: `removeFile` usa o `provider` salvo em cada imagem.
+
+- **`local`** (padrão): grava em `UPLOADS_DIR` (padrão `backend/uploads`), servido em `/uploads`; `url` relativa (o front prefixa `VITE_ASSETS_URL`).
+- **`cloudinary`** (`cloudinaryProvider.js`, SDK oficial `cloudinary`): exige `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (checado em `assertEnv` e na criação do provider); `CLOUDINARY_FOLDER` (padrão `rt-imoveis`) é a pasta raiz. A chave `properties/<id>/<uuid>.webp` vira `folder=<FOLDER>/properties/<id>` + `public_id=<uuid>`; o `public_id` **devolvido** pelo Cloudinary é salvo em `storageKey` (funciona em fixed e dynamic folders). `url` é a `secure_url` absoluta. `remove` usa `destroy` com `invalidate`; `"not found"` é tolerado. Credenciais vão por chamada (sem config global do SDK). As imagens continuam sendo processadas pelo sharp antes do envio.
+- **Mantenha o provider `local` registrado** enquanto houver imagens antigas: `removeFile` usa o `provider` salvo em cada imagem. Trocar de driver não migra fotos existentes.
+- O seed e o `seed:clean-demo` usam o driver ativo (com `cloudinary`, as fotos de demonstração vão para a conta).
+- Os testes forçam `STORAGE_DRIVER=local` (`vitest.config.js`); o provider Cloudinary é testado com uploader falso, sem rede.
 
 ### Autorização (papéis futuros)
 

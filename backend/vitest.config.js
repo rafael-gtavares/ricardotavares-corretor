@@ -16,6 +16,8 @@ export default defineConfig({
       PUBLIC_API_URL: "http://localhost:4000",
       // Uploads dos testes vão para uma pasta temporária, nunca para backend/uploads.
       UPLOADS_DIR: path.join(os.tmpdir(), "rt-imoveis-test-uploads"),
+      // Testes nunca enviam arquivos ao Cloudinary, mesmo se o .env local usar cloudinary.
+      STORAGE_DRIVER: "local",
     },
   },
 });
