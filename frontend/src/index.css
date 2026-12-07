@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Paleta do site (canais RGB para suportar opacidade no Tailwind). */
+:root {
+  --ink: 15 23 42; /* navy da identidade original */
+  --ink-soft: 51 65 85;
+  --brand: 29 78 216; /* azul de ação, mais sóbrio que o original */
+  --brand-dark: 30 58 138;
+  --brand-light: 219 234 254;
+  --sand: 166 124 82; /* tom quente discreto para destaques */
+  --sand-light: 245 239 230;
+  --surface: 255 255 255;
+  --surface-muted: 247 248 250;
+  --line: 226 232 240;
+  --muted: 100 116 139;
+  --success: 21 128 61;
+  --warning: 180 83 9;
+  --danger: 185 28 28;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-surface font-sans text-ink-soft;
+  }
+  h1, h2, h3, h4 {
+    @apply font-bold tracking-tight text-ink;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand ring-offset-2;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-sand;
+  }
+  .section {
+    @apply py-14 sm:py-20;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

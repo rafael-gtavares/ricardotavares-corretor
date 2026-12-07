@@ -20,7 +20,8 @@ export async function generatePropertyCode() {
 // Slug amigável: categoria, finalidade, bairro, cidade, quartos e código.
 // Ex.: apartamento-venda-icarai-niteroi-3-quartos-rt-0001
 export function buildPropertySlug({ categorySlug, purpose, address, features, code }) {
-  const bedrooms = features?.bedrooms ? `${features.bedrooms} quartos` : "";
+  const n = features?.bedrooms;
+  const bedrooms = n ? `${n} ${n === 1 ? "quarto" : "quartos"}` : "";
   return slugify([categorySlug, purpose, address?.neighborhood, address?.city, bedrooms, code].filter(Boolean).join(" "));
 }
 

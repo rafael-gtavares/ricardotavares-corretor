@@ -67,7 +67,7 @@ export function buildPropertyMeta(property) {
     },
   };
 
-  return { title: `${property.title} | ${property.code} | RT Imóveis`, description, url, image, jsonLd };
+  return { title: `${property.title} | ${property.code} | Ricardo Tavares`, description, url, image, jsonLd };
 }
 
 export function renderHead({ title, description, url, image, jsonLd }) {
@@ -76,7 +76,7 @@ export function renderHead({ title, description, url, image, jsonLd }) {
     `<meta name="description" content="${escapeHtml(description)}" />`,
     `<link rel="canonical" href="${escapeHtml(url)}" />`,
     `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="RT Imóveis" />`,
+    `<meta property="og:site_name" content="Ricardo Tavares" />`,
     `<meta property="og:locale" content="pt_BR" />`,
     `<meta property="og:title" content="${escapeHtml(title)}" />`,
     `<meta property="og:description" content="${escapeHtml(description)}" />`,

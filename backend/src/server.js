@@ -18,7 +18,7 @@ async function start() {
   if (createdCategories) console.log(`[api] ${createdCategories} categoria(s) padrão criada(s).`);
 
   createApp().listen(env.port, () => {
-    console.log(`[api] RT Imóveis rodando em http://localhost:${env.port} (${env.nodeEnv})`);
+    console.log(`[api] Ricardo Tavares (API) rodando em http://localhost:${env.port} (${env.nodeEnv})`);
   });
 }
 

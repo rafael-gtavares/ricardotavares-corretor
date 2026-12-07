@@ -1,7 +1,7 @@
 {
   "name": "rt-imoveis",
   "private": true,
-  "description": "Plataforma imobiliária RT Imóveis — site público e painel administrativo.",
+  "description": "Plataforma imobiliária Ricardo Tavares — site público e painel administrativo.",
   "workspaces": [
     "backend",
     "frontend"
